@@ -1,0 +1,43 @@
+<!-- Config -->
+<div class="modal fade" id="config">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span></button>
+              <h4 class="modal-title"><b>Configure</b></h4>
+            </div>
+            <div class="modal-body">
+              <div class="text-center">
+                <?php
+                  $parse = parse_ini_file('config.ini', FALSE, INI_SCANNER_RAW);
+                  $title = $parse['election_title'];
+                  $results_declared = isset($parse['results_declared']) ? $parse['results_declared'] : 0;
+                  $checked = ($results_declared == 1) ? 'checked' : '';
+                ?>
+                <form class="form-horizontal" method="POST" action="config_save.php?return=<?php echo basename($_SERVER['PHP_SELF']); ?>">
+                  <div class="form-group">
+                    <label for="title" class="col-sm-3 control-label">Title</label>
+
+                    <div class="col-sm-9">
+                      <input type="text" class="form-control" id="title" name="title" value="<?php echo $title; ?>">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="results_declared" class="col-sm-3 control-label">Declare Results</label>
+
+                    <div class="col-sm-9">
+                      <input type="checkbox" id="results_declared" name="results_declared" value="1" <?php echo $checked; ?>>
+                      <span class="help-block text-left" style="display:inline-block; margin-left: 10px;">Check this box to end the election and reveal the winners to voters.</span>
+                    </div>
+                  </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default btn-flat pull-left" data-dismiss="modal"><i class="fa fa-close"></i> Close</button>
+              <button type="submit" class="btn btn-success btn-flat" name="save"><i class="fa fa-save"></i> Save</button>
+              </form>
+            </div>
+        </div>
+    </div>
+</div>
